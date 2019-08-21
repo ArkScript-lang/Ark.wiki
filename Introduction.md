@@ -32,6 +32,10 @@ These are **invalid** Ark numbers: `42e10`, `12,4`.
 
 The biggest value which can be held by a number in Ark is `1.79769e+308`.
 
+## Booleans
+
+Often, we need flags to say "yes", "no" or "empty". So we have `true`, `false` and `nil` respectively.
+
 ## Strings
 
 
@@ -67,6 +71,42 @@ The notations `[...]` and `(list ...)` are interchangeable.
 
 In Ark, there are 2 types of "variables": *mutables* and *immutables*.
 
-The immutable variables can't be modified or redefined
+The immutable variables can't be modified or redefined, while mutable variables can be modified and redefined.
+
+Example:
+
+```clojure
+(let a 12)  # immutable variable
+(let a "hello")  # can not redefined constant
+(set a "world")  # can not modify constant
+
+(mut b [12 42 64])  # mutable variable
+(mut b "hello")  # no problem, operation is allowed
+(set b "ArkScript is cool!")  # no problem, operation is allowed
+```
+
+As you can see, modification can be done by re-using `mut`, or by using `set`. It's better to use `set` since it performs some checks internally.  
+`mut` can be used to redefined another mutable variable in case of loops:
+
+```clojure
+(while true (begin
+    (let a 10)  # error: can not use let to redefine a variable
+    # we would have to use mut instead, or put the definition outside
+    # the loop, because the code is executed each time the loop runs
+))
+```
 
 ## Displaying text in the terminal
+
+We can display text (or numbers, booleans...) using the builtin function `print`:
+
+```clojure
+(print "hello world")  # hello world
+
+(let a 12)
+(print a "hello" [42]) # a hello ( 42 )
+```
+
+The print function adds a space between each elements, and a new line at the end of the line.
+
+*Nota bene*: lists are textually represented between `(` and `)`, values being separated by spaces. There are spaces before the closing paren and after the closing one, but there is no need to put those spaces when defining a list (`[1 2 3]` and `[ 1 2 3 ]` are both valids and represent the same things).
