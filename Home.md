@@ -6,7 +6,15 @@ Here you will find all the useful resources to start developing scripts in ArkSc
 
 1. The language
     1. [Introduction](Introduction)
-    1. []()
+        1. [Using the command line](Introduction#using-the-command-line)
+        1. [Comments](Introduction#comments)
+        1. [Numbers](Introduction#numbers)
+        1. [Booleans](Introduction#booleans)
+        1. [Strings](Introduction#strings)
+        1. [Lists](Introduction#lists)
+        1. [Variables](Introduction#variables)
+        1. [Displaying text in the terminal](Introduction#displaying-text-in-the-terminal)
+    1. [Creating your first program](FirstCode)
     1. Ark standard library
         1. []()
 1. The Virtual Machine

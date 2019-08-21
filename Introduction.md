@@ -1,10 +1,8 @@
-# Introduction
-
 Ark is a programming language inspired by Lisp syntactically. The language is dynamically and strongly typed, meaning that a variable can not be implicitely converted to another type, and that any variable can hold any type.
 
 *Nota bene*: the words *terminal*, *shell* and *command line* might be used interchangeably in this tutorial
 
-## Using the command line
+# Using the command line
 
 To compile and launch ArkScript programs, you'll need to use the command line:
 * on Windows, press `Win` + `R`, then type `cmd` and press return: a black window with a blinking cursor will spawn
@@ -12,7 +10,7 @@ To compile and launch ArkScript programs, you'll need to use the command line:
 
 Then, we'll have to type `Ark filename-here.ark` to execute our programs: the compilation is automatically done by the program if needed, there is no use worrying about that. :)
 
-## Comments
+# Comments
 
 A comment is a piece of code which isn't read by the compiler, thus isn't executed. It's useful to leave notes to yourself, to know why you write this or that.
 
@@ -25,18 +23,18 @@ They are written as following:
 # bla # bla # this is still valid
 ```
 
-## Numbers
+# Numbers
 
 These are valid Ark numbers: `42`, `+4`, `-12.4`.  
 These are **invalid** Ark numbers: `42e10`, `12,4`.
 
 The biggest value which can be held by a number in Ark is `1.79769e+308`.
 
-## Booleans
+# Booleans
 
 Often, we need flags to say "yes", "no" or "empty". So we have `true`, `false` and `nil` respectively.
 
-## Strings
+# Strings
 
 
 Strings are written using double quotes `"`, example: `"Hello, world!"`.
@@ -51,7 +49,7 @@ multi lines
 string!"
 ```
 
-## Lists
+# Lists
 
 Lists in Ark are heterogeneous, meaning that they can hold different types.
 
@@ -67,7 +65,7 @@ Examples:
 
 The notations `[...]` and `(list ...)` are interchangeable.
 
-## Variables
+# Variables
 
 In Ark, there are 2 types of "variables": *mutables* and *immutables*.
 
@@ -96,7 +94,7 @@ As you can see, modification can be done by re-using `mut`, or by using `set`. I
 ))
 ```
 
-## Displaying text in the terminal
+# Displaying text in the terminal
 
 We can display text (or numbers, booleans...) using the builtin function `print`:
 
