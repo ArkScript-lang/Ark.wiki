@@ -2,36 +2,36 @@ Welcome to the ArkScript wiki!
 
 Here you will find all the useful resources to start developing scripts in ArkScript.
 
-* The language
-    * [Basics](Basics.md): creating variables, printing them and getting user inputs
-    * [](): 
-    * Ark standard library
-        * [](): 
-* The Virtual Machine
-    * [Bytecode specification](Bytecode.md)
-    * [Embedding](Embedding.md)
-* Project documentation
-    * Compiler/
-        * [BytecodeReaderhpp](DocBytecodeReader.md)
-        * [Compiler.hpp](DocCompiler.md)
-        * [Instructions.hpp](DocInstructions.md)
-        * [Value.hpp](DocCValue.md)
-    * Parser/
-        * [Lexer.hpp](DocLexer.md)
-        * [Node.hpp](DocNode.md)
-        * [Parser.hpp](DocParser.md)
-    * VM/
-        * [Closure.hpp](DocClosure.md)
-        * [FFI.hpp](DocFFI.md)
-        * [Frame.hpp](DocFrame.md)
-        * [Plugin.hpp](DocPlugin.md)
-        * [Types.hpp](DocTypes.md)
-        * [Value.hpp](DocValue.md)
-        * [VM.hpp](DocVM.md)
-    * [Ark.hpp](DocArk.md)
-    * [Constants.hpp.in](DocConstants.md)
-    * [Exceptions.hpp](DocExceptions.md)
-    * [Log.hpp](DocLog.md)
-    * [Utils.hpp](DocUtils.md)
-* Projects using Ark
-    * [GameEngine2](https://gitlab.com/42facts/engine): a C++ game engine based on the SFML, providing multiple scripting languages (including ArkScript)
+1. The language
+    1. [Basics](Basics.md): creating variables, printing them and getting user inputs
+    1. [](): 
+    1. Ark standard library
+        1. [](): 
+1. The Virtual Machine
+    1. [Bytecode specification](Bytecode.md)
+    1. [Embedding](Embedding.md) Ark in a C++ project
+1. Project documentation
+    1. Compiler/
+        1. [BytecodeReaderhpp](DocBytecodeReader.md)
+        1. [Compiler.hpp](DocCompiler.md)
+        1. [Instructions.hpp](DocInstructions.md)
+        1. [Value.hpp](DocCValue.md)
+    1. Parser/
+        1. [Lexer.hpp](DocLexer.md)
+        1. [Node.hpp](DocNode.md)
+        1. [Parser.hpp](DocParser.md)
+    1. VM/
+        1. [Closure.hpp](DocClosure.md)
+        1. [FFI.hpp](DocFFI.md)
+        1. [Frame.hpp](DocFrame.md)
+        1. [Plugin.hpp](DocPlugin.md)
+        1. [Types.hpp](DocTypes.md)
+        1. [Value.hpp](DocValue.md)
+        1. [VM.hpp](DocVM.md)
+    1. [Ark.hpp](DocArk.md)
+    1. [Constants.hpp.in](DocConstants.md)
+    1. [Exceptions.hpp](DocExceptions.md)
+    1. [Log.hpp](DocLog.md)
+    1. [Utils.hpp](DocUtils.md)
+1. Projects using Ark
+    1. [GameEngine2](https://gitlab.com/42facts/engine): a C++ game engine based on the SFML, providing multiple scripting languages (including ArkScript)
