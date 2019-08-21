@@ -2,14 +2,17 @@ Welcome to the ArkScript wiki!
 
 Here you will find all the useful resources to start developing scripts in ArkScript.
 
+*Nota bene*: you might find *Ark* and *ArkScript* in these pages: they are the same thing
+
 1. The language
-    1. [Basics](Basics.md): creating variables, printing them and getting user inputs
-    1. [](): 
+    1. [Introduction](Introduction.md)
+    1. []()
     1. Ark standard library
-        1. [](): 
+        1. []()
 1. The Virtual Machine
     1. [Bytecode specification](Bytecode.md)
     1. [Embedding](Embedding.md) Ark in a C++ project
+1. [Building and installing](BuildInstall.md)
 1. Project documentation
     1. Compiler/
         1. [BytecodeReaderhpp](DocBytecodeReader.md)
