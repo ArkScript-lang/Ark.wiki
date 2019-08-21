@@ -108,3 +108,7 @@ We can display text (or numbers, booleans...) using the builtin function `print`
 The print function adds a space between each elements, and a new line at the end of the line.
 
 *Nota bene*: lists are textually represented between `(` and `)`, values being separated by spaces. There are spaces before the closing paren and after the closing one, but there is no need to put those spaces when defining a list (`[1 2 3]` and `[ 1 2 3 ]` are both valids and represent the same things).
+
+----
+
+[Next part of the tutorial](Creating-your-first-program)

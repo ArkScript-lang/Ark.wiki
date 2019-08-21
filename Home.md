@@ -14,7 +14,13 @@ Here you will find all the useful resources to start developing scripts in ArkSc
         1. [Lists](Introduction#lists)
         1. [Variables](Introduction#variables)
         1. [Displaying text in the terminal](Introduction#displaying-text-in-the-terminal)
-    1. [Creating your first program](Creating your first program)
+    1. [Creating your first program](Creating-your-first-program)
+        1. [Understanding blocs](Creating-your-first-program#understanding-blocs)
+            1. [Shortcuts](Creating-your-first-program#shortcuts)
+        1. [Hello world](Creating-your-first-program#hello-world)
+    1. [Control flow](Control-flow)
+        1. [Conditions](Control-flow#conditions)
+        1. [Loops](Control-flow#loops)
     1. Ark standard library
         1. []()
 1. The Virtual Machine
