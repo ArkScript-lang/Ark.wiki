@@ -43,3 +43,7 @@ Example:
         (print "hello"))
 }
 ```
+
+----
+
+[Next part of the tutorial](Functions-and-closures)

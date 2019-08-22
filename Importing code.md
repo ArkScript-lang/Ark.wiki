@@ -1,0 +1,1 @@
+Very often we want to be able to write reusable code, to avoid doing the same thing for every new projects. Thus, we need to be able to import a file as Ark code, because nobody wants to have a single file of 10234 lines where every function you need is copied and pasted.
