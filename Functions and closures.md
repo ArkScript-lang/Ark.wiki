@@ -54,7 +54,7 @@ Each function introduce its own dynamic scope, and have access to the previous s
 
 # Closures
 
-Closures are functions with a prefilled set of variables. In Ark, they are created using functions and the `&` notation in the argument list of your soon-to-be-closure.
+Closures are functions with a prefilled set of variables. In Ark, they are created using functions and the `&` notation in the argument list of your soon-to-be closure.
 
 Example:
 

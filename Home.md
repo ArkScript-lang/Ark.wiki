@@ -25,7 +25,7 @@ Here you will find all the useful resources to start developing scripts in ArkSc
         1. [Syntax of functions](Functions-and-closures#syntax-of-functions)
         1. [Returning a value](Functions-and-closures#returning-a-value)
         1. [Dynamic scopes](Functions-and-closures#dynamic-scopes)
-        1. [Closure](Functions-and-closures#closures)
+        1. [Closures](Functions-and-closures#closures)
     1. [Importing code](Importing-code)
     1. Ark standard library
         1. []()
