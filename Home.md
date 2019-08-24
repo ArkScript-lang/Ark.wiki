@@ -27,8 +27,13 @@ Here you will find all the useful resources to start developing scripts in ArkSc
         1. [Dynamic scopes](Functions-and-closures#dynamic-scopes)
         1. [Closures](Functions-and-closures#closures)
     1. [Importing code](Importing-code)
-    1. Ark standard library
-        1. []()
+    1. [Ark standard library](Ark-standard-library)
+        1. [Operator](Ark-standard-library#operators)
+            1. [Mathematics](Ark-standard-library#mathematics)
+            1. [Comparison](Ark-standard-library#comparison)
+            1. [Lists and strings](Ark-standard-library#lists-and-strings)
+            1. [Miscellanous](Ark-standard-library#miscellanous)
+        1. [Builtin functions](Ark-standard-library#builtin-function)
 1. The Virtual Machine
     1. [Bytecode specification](Bytecode)
     1. [Embedding](Embedding) Ark in a C++ project

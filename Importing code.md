@@ -5,3 +5,7 @@ We can import another ArkScript file with the function `import`: `(import "file.
 We can import C++ Ark plugins using `import` as well, the function knows what to do based on the extension of the file. Example: `(import "libsfml.so")`.
 
 The path to the file to import is relative to the path of the file being executed.
+
+----
+
+[Next part of the tutorial](Ark-standard-library)
