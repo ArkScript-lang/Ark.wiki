@@ -141,3 +141,7 @@ To write to a file: `(writeFile filename mode content)`. The filename must be a 
 To read the content of a file: `(readFile filename)`. The filename must be a string (raises a non-recoverable runtime error if the file doesn't exist). Returns a string.
 
 To check if a file exists: `(fileExists? filename)`. The filename must be a string. Returns a boolean.
+
+----
+
+[Previous](Importing-code)

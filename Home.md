@@ -36,7 +36,9 @@ Here you will find all the useful resources to start developing scripts in ArkSc
 1. The Virtual Machine
     1. [Bytecode specification](Bytecode)
     1. [Embedding](Embedding) Ark in a C++ project
-1. [Building and installing](BuildInstall)
+        1. [Adding Ark to your project](Embedding#adding-ark-to-your-project)
+        1. [Using Ark](Embedding#using-ark)
+1. [Building and installing](Building-and-installing)
 1. Project documentation
     1. Compiler/
         1. [BytecodeReaderhpp](DocBytecodeReader)

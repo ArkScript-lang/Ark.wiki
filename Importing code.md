@@ -8,4 +8,4 @@ The path to the file to import is relative to the path of the file being execute
 
 ----
 
-[Next part of the tutorial](Ark-standard-library)
+[Previous](Functions-and-closures) - [Next](Ark-standard-library)

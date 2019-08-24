@@ -74,4 +74,4 @@ We can read the variables captured by a closure using the dot notation: `(print 
 
 ----
 
-[Next part of the tutorial](Importing-code)
+[Previous](Control-flow) - [Next](Importing-code)

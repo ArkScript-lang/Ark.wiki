@@ -43,4 +43,4 @@ Since this is a single bloc, this is also a valid Ark script:
 
 ----
 
-[Next part of the tutorial](Control-flow)
+[Previous](Introduction) - [Next](Control-flow)

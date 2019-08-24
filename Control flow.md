@@ -46,4 +46,4 @@ Example:
 
 ----
 
-[Next part of the tutorial](Functions-and-closures)
+[Previous](Creating-your-first-program) - [Next](Functions-and-closures)

@@ -111,4 +111,4 @@ The print function adds a space between each elements, and a new line at the end
 
 ----
 
-[Next part of the tutorial](Creating-your-first-program)
+[Next](Creating-your-first-program)

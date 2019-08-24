@@ -8,5 +8,5 @@
 1. The Virtual Machine
     1. [Bytecode specification](Bytecode)
     1. [Embedding](Embedding)
-1. [Building and installing]()
+1. [Building and installing](Building-and-installing)
 1. Project documentation
