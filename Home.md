@@ -38,7 +38,10 @@ Here you will find all the useful resources to start developing scripts in ArkSc
     1. [Embedding](Embedding) Ark in a C++ project
         1. [Adding Ark to your project](Embedding#adding-ark-to-your-project)
         1. [Using Ark](Embedding#using-ark)
-1. [Building and installing](Building-and-installing)
+1. Contributing
+    1. [Building and installing](Building-and-installing)
+    1. [Coding guidelines](Coding-guidelines)
+        1. [Coding in Ark](Coding-guidelines#coding-in-ark)
 1. Project documentation
     1. Compiler/
         1. [BytecodeReaderhpp](DocBytecodeReader)
