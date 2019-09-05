@@ -3,9 +3,11 @@ ArkScript was designed to be easily embedded into C++ applications, so here you 
 # Adding Ark to your project
 
 If you are building the project with CMake:
-* if you don't want a Ark.exe: `set(ARK_BUILD_EXE 0)`
-* if you don't want to build the benchmarks: `set(ARK_BUILD_BENCHMARK 0)`
-* if you don't want to build the modules: `set(ARK_BUILD_MODULES 0)`
+* setting the compilation options:
+    * if you don't want a Ark.exe: `set(ARK_BUILD_EXE 0)`
+    * if you don't want to build the benchmarks: `set(ARK_BUILD_BENCHMARK 0)`
+    * if you don't want to build the modules: `set(ARK_BUILD_MODULES 0)`
+    * if you want to disable the use of `(system "command that can break your pc here")`: `set(ARK_ENABLE_SYSTEM 0)`
 * add this line to your main CMakeLists.txt: `add_subdirectory(ark-directory)` (put the path to the ArkScript directory, where a CMakeLists.txt is)
 * add the include/Ark directory to your includes: `include_directories(ark-directory/include)`
 * link your project to the lib produced by Ark: `target_link_library(${PROJECT_NAME} PUBLIC ArkReactor)` (modify the privacy according to what you chosed in your project)
@@ -22,30 +24,112 @@ An example is often worth a thousand words:
 
 int main()
 {
-    // virtual machine with debug mode turned off, use Ark::VM_debug if you need the debug mode
-    // basically, Ark::VM = Ark::VM_t</* debug */ false> and Ark::VM_debug = Arm::VM_t<true>
-    Ark::VM vm;
+    // Virtual machine with debug mode turned off, use Ark::VM_debug if you need the debug mode
+    // Basically, Ark::VM = Ark::VM_t</* debug */ false> and Ark::VM_debug = Arm::VM_t<true>
+    Ark::VM vm(/* persistance */ true);  // persistance is needed to use vm.call(function_name, args...)
+
+    /*
+        Every vm.loadFunction(name, function) should be put BEFORE vm.doFile(...), otherwise it will crash
+        during the execution of the file, since it needs the complete declarations of every functions
+        to run properly (the file is ran one time to register every variable and function, to use them with
+        vm.call(funcname, args...) later)
+    */
     vm.doFile("myfile.ark");  // will automatically compile the file if needed,
                               // and run it if there were no lexer/parser/compiler error(s)
     
-    // if you just want to run a precompiled bytecode file:
-    vm.feed("mybytecode.arkc");
-    vm.run();
-
     /*
-        both doFile and run invoke the private method safeRun,
-        so if the virtual machine is to crash, it will stop, and
-        display the errors in the shell, with a bit of context
+        If you just want to run a precompiled bytecode file:
+
+        Ark::VM vm;
+        vm.feed("mybytecode.arkc");
+        vm.run();
     */
 
-    // to run an Ark function from C++ code and retrieve the result:
-    // we will say the code is (let foo (fun (x y) (+ x y 2)))
+    /*
+        Both doFile and run invoke the private method safeRun, so if the virtual machine is to crash,
+        it will stop, and display the errors in the shell, with a bit of context
+    */
+
+    /*
+        To run an Ark function from C++ code and retrieve the result:
+        we will say the code is (let foo (fun (x y) (+ x y 2)))
+    */
     auto value = vm.call("foo", 5, 6.0);
     std::cout << value << "\n";  // displays 13
 
     return 0;
 }
 ```
+
+## Adding your own functions in Ark
+
+```cpp
+#include <Ark/Ark.hpp>
+
+Ark::Value my_function(const std::vector<Ark::Value>& args)
+{
+    // checking argument number
+    if (args.size() != 4)
+        throw std::runtime_error("my_function needs 4 arguments!");
+    
+    auto a = args[0],
+        b = args[1],
+        c = args[2],
+        d = args[3];
+    
+    // checking arguments type
+    if (a.valueType() != Ark::ValueType::Number ||
+        b.valueType() != Ark::ValueType::Number ||
+        c.valueType() != Ark::ValueType::Number ||
+        d.valueType() != Ark::ValueType::Number)
+        throw Ark::TypeError("Type mismatch for my_function: need only numbers");
+
+    // type is automatically deducted from the argument
+    return Ark::Value(a.number() * b.number() - c.number() / d.number());
+}
+
+int main()
+{
+    Ark::VM vm(/* persistance */ true);
+
+    vm.loadFunction("my_function", my_function);
+
+    // we can also load C++ lambdas
+    vm.loadFunction("foo", [](const std::vector<Ark::Value>& args) {
+        return Ark::Value(static_cast<int>(args.size()));
+    });
+
+    vm.doFile("hello.ark");
+
+    return 0;
+}
+```
+
+## Details on the Value type
+
+Types available in `Ark::ValueType` are:
+* `List`
+* `Number`
+* `String`
+* `PageAddr` (reprensents the address of an Ark function in the bytecode)
+* `NFT` (the triad Nil, False, True)
+* `CProc` (C or C++ functions)
+* `Closure` (represents a closure in Ark)
+
+`Value` objects have this interface:
+* `ValueType valueType() const` to get the type of the value held
+* `bool isConst() const` to know if it's a constant (for the language)
+* The following methods allow to retrieve the data held by the object, but if the type doesn't match, it's an undefined behavior:
+    * `double number() const` for numbers
+    * `const std::string& string() const` for strings
+    * `std::string& string_ref()` for strings (use this one if you need to directly modify the object and avoid a copy)
+    * `const std::vector<Value>& const_list() const` for lists
+    * `std::vector<Value>& list()` for lists (use this one if you need to directly modify the object and avoid a copy)
+* use only if the object is a list:
+    * `void push_back(const Value&)`
+    * `void push_back(Value&&)`
+* `friend std::ostream& operator<<(std::ostream& os, const Value& V)` to display the object with `std::cout << value;`
+* `friend inline bool operator==(const Value& A, const Value& B)`, useful to check if the value is nil, true or false: `a == Ark::Nil` (the two others are `Ark::True` and `Ark::False`)
 
 ----
 
