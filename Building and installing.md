@@ -32,6 +32,8 @@ Commands:
 
 # From a release
 
+*Nota bene*: the parts about where the Ark standard library should be installed is required only if you plan to use Ark as an independant language, not as a scripting language for your projects. Also, note that it's not mandatory, since you can tell the ArkVM where your Ark standard library is installed using `-l <path>` or `--lib <path>`.
+
 ## Windows
 
 Download the `ark-win64.zip` and the `lib.zip` from the release, and unpack them under `C:/Program Files (x86)/Ark`.
