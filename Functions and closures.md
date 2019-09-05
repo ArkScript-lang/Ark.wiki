@@ -25,6 +25,25 @@ Example:
 
 Every function **must** return a value, even if it's `nil`. The value returned by a function is always the last bloc executed.
 
+Example:
+
+```clojure
+{
+    (let foo (fun (a b) (begin
+        (set a (+ a b))
+        a  # return value
+    )))
+
+    (let egg (fun (a b) (begin
+        (if (< a b)
+            a
+            b)
+            # the return value will be either a or b
+            # depending on the result of the condition
+    )))
+}
+```
+
 # Dynamic scopes
 
 A program is cut into scopes, and in Ark, they are *dynamic* scopes. All the variables are defined in a scope, and a scope can contain other scopes.
