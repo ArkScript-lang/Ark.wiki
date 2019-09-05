@@ -8,7 +8,7 @@ Requirements:
 - SFML 2.5 for Visual Studio 15 2017 x64
 
 Commands:
-```shell
+```bash
 # if you don't need the modules, you can avoid the SFML_DIR and the ARK_BUILD_MODULES defines
 PS> cmake -Bbuild -DARK_BUILD_EXE=1 -DSFML_DIR="path/to/SFML-2.5.x/lib/cmake/SFML" -DARK_BUILD_MODULES=1 -G "Visual Studio 15 Win64"
 PS> cmake --build build --config Release
@@ -23,7 +23,7 @@ Requirements:
 - SFML 2.5
 
 Commands:
-```shell
+```bash
 # if you don't need the modules, you can avoid the SFML_DIR and the ARK_BUILD_MODULES defines
 ~/ark$ cmake -Bbuild -DARK_BUILD_EXE=1 -DSFML_DIR="path/to/SFML-2.5.x/lib/cmake/SFML" -DARK_BUILD_MODULES=1 -G "Visual Studio 15 Win64"
 ~/ark$ cmake --build build --config Release
@@ -32,7 +32,7 @@ Commands:
 
 # From a release
 
-*Nota bene*: the parts about where the Ark standard library should be installed is required only if you plan to use Ark as an independant language, not as a scripting language for your projects. Also, note that it's not mandatory, since you can tell the ArkVM where your Ark standard library is installed using `-l <path>` or `--lib <path>`.
+*Nota bene*: the parts about where the Ark standard library should be installed is required only if you plan to use Ark as an independant language, not as a scripting language for your projects. Also, note that it's not mandatory, since you can tell the ArkVM where your Ark standard library is installed using `-L <path>` or `--lib <path>`.
 
 ## Windows
 

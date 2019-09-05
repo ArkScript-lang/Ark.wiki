@@ -131,6 +131,48 @@ Types available in `Ark::ValueType` are:
 * `friend std::ostream& operator<<(std::ostream& os, const Value& V)` to display the object with `std::cout << value;`
 * `friend inline bool operator==(const Value& A, const Value& B)`, useful to check if the value is nil, true or false: `a == Ark::Nil` (the two others are `Ark::True` and `Ark::False`)
 
+# Creating plugins
+
+Plugins must use the exact same configuration and compiler as the original Ark executable, otherwise they won't be loaded properly, thus it's highly encouraged to compile your module(s) using Ark CMakeLists, by putting your module(s) under the folder `arkscript/module`, and adding it in the CMakeLists of the same folder (you can start by copying the CMakeLists of a module for your own).
+
+The compilers supported are:
+* for Linux: g++-8 (Ubuntu 8.3.0-6ubuntu1~18.04.1) 8.3.0
+* for Windows: MSVC version 19.16.27031.1 for x86 (*nota bene*: minor and patch can be different, it should work)
+
+Basic module code:
+
+```cpp
+// this file includes everything you need for you, and does a using namespace Ark
+#include <Ark/Module.hpp>
+
+MAKE_ENTRY_POINT()
+
+namespace MyModule
+{
+    Value foo(const std::vector<Value>& args)
+    {
+        // do stuff
+        // ...
+
+        return Nil;
+    }
+}
+
+// the name mustn't be misspelled, otherwise the ArkVM won't find the plugin entry table
+ARK_API_EXPORT Mapping_t getFunctionsMapping()
+{
+    Mapping_t map;
+    // map[name in Ark] = C++ function
+    map["foo"] = MyModule::foo;
+    map["test"] = [](const std::vector<Value>& args) {
+        // lambdas work too!
+        return True;
+    };
+
+    return map;
+}
+```
+
 ----
 
 [Previous](Bytecode)
