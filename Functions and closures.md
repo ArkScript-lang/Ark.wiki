@@ -38,8 +38,8 @@ Example:
         (if (< a b)
             a
             b)
-            # the return value will be either a or b
-            # depending on the result of the condition
+        # the return value will be either a or b
+        # depending on the result of the condition
     )))
 }
 ```
