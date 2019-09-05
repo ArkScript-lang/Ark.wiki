@@ -11,4 +11,3 @@
 1. Contributing
     1. [Building and installing](Building-and-installing)
     1. [Coding guidelines](Coding-guidelines)
-1. Project documentation

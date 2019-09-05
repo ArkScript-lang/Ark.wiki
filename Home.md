@@ -47,29 +47,6 @@ Here you will find all the useful resources to start developing scripts in ArkSc
         1. [From a release](Building-and-installing#from-a-release)
     1. [Coding guidelines](Coding-guidelines)
         1. [Coding in Ark](Coding-guidelines#coding-in-ark)
-1. Project documentation
-    1. Compiler/
-        1. [BytecodeReaderhpp](DocBytecodeReader)
-        1. [Compiler.hpp](DocCompiler)
-        1. [Instructions.hpp](DocInstructions)
-        1. [Value.hpp](DocCValue)
-    1. Parser/
-        1. [Lexer.hpp](DocLexer)
-        1. [Node.hpp](DocNode)
-        1. [Parser.hpp](DocParser)
-    1. VM/
-        1. [Closure.hpp](DocClosure)
-        1. [FFI.hpp](DocFFI)
-        1. [Frame.hpp](DocFrame)
-        1. [Plugin.hpp](DocPlugin)
-        1. [Types.hpp](DocTypes)
-        1. [Value.hpp](DocValue)
-        1. [VM.hpp](DocVM)
-    1. [Ark.hpp](DocArk)
-    1. [Constants.hpp.in](DocConstants)
-    1. [Exceptions.hpp](DocExceptions)
-    1. [Log.hpp](DocLog)
-    1. [Utils.hpp](DocUtils)
 1. Projects using Ark
     1. [GameEngine2](https://gitlab.com/42facts/engine): a C++ game engine based on the SFML, providing multiple scripting languages (including ArkScript)
     1. [Arkscript-Calculator](https://github.com/Natendrtfm/Arkscript-Calculator): a simple calculator in Ark
