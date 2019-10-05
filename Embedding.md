@@ -24,9 +24,12 @@ An example is often worth a thousand words:
 
 int main()
 {
+    // A state can be shared and modified by multiple virtual machines
+    Ark::State state;  // leave constructor empty to select the default standard library
+
     // Virtual machine with debug mode turned off, use Ark::VM_debug if you need the debug mode
     // Basically, Ark::VM = Ark::VM_t</* debug */ false> and Ark::VM_debug = Arm::VM_t<true>
-    Ark::VM vm(/* persistance */ Ark::FeaturePersist);  // persistance is needed to use vm.call(function_name, args...)
+    Ark::VM vm(&state, /* options */ Ark::FeaturePersist);  // persistance is needed to use vm.call(function_name, args...)
 
     /*
         Every vm.loadFunction(name, function) should be put BEFORE vm.doFile(...), otherwise it will crash
@@ -40,7 +43,8 @@ int main()
     /*
         If you just want to run a precompiled bytecode file:
 
-        Ark::VM vm;
+        Ark::State state;
+        Ark::VM vm(&state);
         vm.feed("mybytecode.arkc");
         vm.run();
     */
@@ -90,7 +94,8 @@ Ark::Value my_function(const std::vector<Ark::Value>& args)
 
 int main()
 {
-    Ark::VM vm(/* persistance */ Ark::FeaturePersist);
+    Ark::State state;
+    Ark::VM vm(&state, /* options */ Ark::FeaturePersist);
 
     vm.loadFunction("my_function", my_function);
 
