@@ -26,7 +26,7 @@ int main()
 {
     // Virtual machine with debug mode turned off, use Ark::VM_debug if you need the debug mode
     // Basically, Ark::VM = Ark::VM_t</* debug */ false> and Ark::VM_debug = Arm::VM_t<true>
-    Ark::VM vm(/* persistance */ true);  // persistance is needed to use vm.call(function_name, args...)
+    Ark::VM vm(/* persistance */ Ark::FeaturePersist);  // persistance is needed to use vm.call(function_name, args...)
 
     /*
         Every vm.loadFunction(name, function) should be put BEFORE vm.doFile(...), otherwise it will crash
@@ -90,7 +90,7 @@ Ark::Value my_function(const std::vector<Ark::Value>& args)
 
 int main()
 {
-    Ark::VM vm(/* persistance */ true);
+    Ark::VM vm(/* persistance */ Ark::FeaturePersist);
 
     vm.loadFunction("my_function", my_function);
 
