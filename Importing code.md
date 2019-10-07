@@ -2,7 +2,7 @@ Very often we want to be able to write reusable code, to avoid doing the same th
 
 We can import another ArkScript file with the function `import`: `(import "file.ark")`. It will copy the content of `file.ark` if it wasn't imported yet into your file when compiling it.
 
-We can import C++ Ark plugins using `import` as well, the function knows what to do based on the extension of the file. Example: `(import "libsfml.so")`.
+We can import C++ Ark plugins using `import` as well, the function knows what to do based on the extension of the file. Example: `(import "sfml.bin")`.
 
 The path to the file to import is relative to the path of the file being executed.
 

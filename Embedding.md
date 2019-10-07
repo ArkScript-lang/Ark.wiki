@@ -8,12 +8,11 @@ If you are building the project with CMake:
     * if you don't want to build the benchmarks: `set(ARK_BUILD_BENCHMARK 0)`
     * if you don't want to build the modules: `set(ARK_BUILD_MODULES 0)`
     * if you want to disable the use of `(system "command that can break your pc here")`: `set(ARK_ENABLE_SYSTEM 0)`
-* add this line to your main CMakeLists.txt: `add_subdirectory(ark-directory)` (put the path to the ArkScript directory, where a CMakeLists.txt is)
-* add the include/Ark directory to your includes: `include_directories(ark-directory/include)`
+* add this line to your main CMakeLists.txt: `add_subdirectory(ark-directory)` (put the path to the ArkScript directory, where a CMakeLists.txt is) ; the include directories should come without having to do anything on your side
 * link your project to the lib produced by Ark: `target_link_library(${PROJECT_NAME} PUBLIC ArkReactor)` (modify the privacy according to what you chosed in your project)
 * you're good to go! Everything you need while be available through `#include <Ark/Ark.hpp>`
 
-If you are **not** building the project with CMake: download CMake, create a CMakeLists.txt for your project, and go to step 1.
+If you are **not** building the project with CMake: download CMake, create a CMakeLists.txt for your project, and go back to step 1.
 
 # Using Ark
 
@@ -24,28 +23,24 @@ An example is often worth a thousand words:
 
 int main()
 {
-    // A state can be shared and modified by multiple virtual machines
+    // A state can be shared by multiple virtual machines (but they will never modify it)
     Ark::State state;  // leave constructor empty to select the default standard library
+
+    // Will automatically compile the file if needed (if not, will take it from the ark cache)
+    state.doFile("myfile.ark");
 
     // Virtual machine with debug mode turned off, use Ark::VM_debug if you need the debug mode
     // Basically, Ark::VM = Ark::VM_t</* debug */ false> and Ark::VM_debug = Arm::VM_t<true>
     Ark::VM vm(&state, /* options */ Ark::FeaturePersist);  // persistance is needed to use vm.call(function_name, args...)
 
-    /*
-        Every vm.loadFunction(name, function) should be put BEFORE vm.doFile(...), otherwise it will crash
-        during the execution of the file, since it needs the complete declarations of every functions
-        to run properly (the file is ran one time to register every variable and function, to use them with
-        vm.call(funcname, args...) later)
-    */
-    vm.doFile("myfile.ark");  // will automatically compile the file if needed,
-                              // and run it if there were no lexer/parser/compiler error(s)
+    vm.run();
     
     /*
         If you just want to run a precompiled bytecode file:
 
         Ark::State state;
+        state.feed("mybytecode.arkc");
         Ark::VM vm(&state);
-        vm.feed("mybytecode.arkc");
         vm.run();
     */
 
@@ -95,16 +90,19 @@ Ark::Value my_function(const std::vector<Ark::Value>& args)
 int main()
 {
     Ark::State state;
-    Ark::VM vm(&state, /* options */ Ark::FeaturePersist);
+    state.doFile("myfile.ark");  // we can call state.doFile() before or after state.loadFunction()
 
-    vm.loadFunction("my_function", my_function);
+    state.loadFunction("my_function", my_function);
 
     // we can also load C++ lambdas
-    vm.loadFunction("foo", [](const std::vector<Ark::Value>& args) {
+    // we could have done this after creating the VM, it would still works
+    // we just need to do that BEFORE we call vm.run()
+    state.loadFunction("foo", [](const std::vector<Ark::Value>& args) {
         return Ark::Value(static_cast<int>(args.size()));
     });
 
-    vm.doFile("hello.ark");
+    Ark::VM vm(&state, /* options */ Ark::FeaturePersist);
+    vm.run();
 
     return 0;
 }
@@ -133,8 +131,8 @@ Types available in `Ark::ValueType` are:
 * use only if the object is a list:
     * `void push_back(const Value&)`
     * `void push_back(Value&&)`
-* `friend std::ostream& operator<<(std::ostream& os, const Value& V)` to display the object with `std::cout << value;`
-* `friend inline bool operator==(const Value& A, const Value& B)`, useful to check if the value is nil, true or false: `a == Ark::Nil` (the two others are `Ark::True` and `Ark::False`)
+* `std::ostream& operator<<(std::ostream& os, const Value& V)` to display the object with `std::cout << value;`
+* `bool operator==(const Value& A, const Value& B)`, useful to check if the value is nil, true or false: `a == Ark::Nil` (the two others are `Ark::True` and `Ark::False`)
 
 # Creating plugins
 

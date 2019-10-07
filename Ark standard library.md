@@ -54,6 +54,12 @@ To add one or more elements to a list: `(append list objects...)`. A new list is
 
 To merge multiple lists: `(concat list1 list2...)`. A new list is returned.
 
+To get a portion of a string: `(sliceStr string start length)`. Returns a new string, need to import `"Slice.ark"` from the standard library.
+
+To split a string into multiple strings inside a list, given a separator: `(split string sep)`. `sep` must be a string composed of a single character. Need to import `"Split.ark"` from the standard library.
+
+To reverse a string: `(reverseStr string)`. Returns a new string, need to import `"Reverse.ark"` from the standard library.
+
 # Miscellanous
 
 To check if any value is equal to nil: `(nil? value)`. Returns either `true` or `false` ; `(= nil value)` does the same thing.

@@ -10,7 +10,7 @@ Requirements:
 Commands:
 ```bash
 # if you don't need the modules, you can avoid the SFML_DIR and the ARK_BUILD_MODULES defines
-PS> cmake -Bbuild -DARK_BUILD_EXE=1 -DSFML_DIR="path/to/SFML-2.5.x/lib/cmake/SFML" -DARK_BUILD_MODULES=1 -G "Visual Studio 15 Win64"
+PS> cmake -Bbuild -DARK_BUILD_EXE=1 -DSFML_ROOT="path/to/SFML-2.5.x/lib/cmake/SFML" -DARK_BUILD_MODULES=1 -G "Visual Studio 15 Win64"
 PS> cmake --build build --config Release
 PS> cmake --install build --config Release  # might need administrator rights
 ```
@@ -25,7 +25,7 @@ Requirements:
 Commands:
 ```bash
 # if you don't need the modules, you can avoid the SFML_DIR and the ARK_BUILD_MODULES defines
-~/ark$ cmake -Bbuild -DARK_BUILD_EXE=1 -DSFML_DIR="path/to/SFML-2.5.x/lib/cmake/SFML" -DARK_BUILD_MODULES=1 -G "Visual Studio 15 Win64"
+~/ark$ cmake -Bbuild -DARK_BUILD_EXE=1 -DSFML_ROOT="path/to/SFML-2.5.x/lib/cmake/SFML" -DARK_BUILD_MODULES=1 -G "Visual Studio 15 Win64"
 ~/ark$ cmake --build build --config Release
 ~/ark$ sudo cmake --install build --config Release  # needs administrator rights to install under /usr/bin
 ```
