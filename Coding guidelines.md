@@ -40,3 +40,9 @@
             (print "nope")))
     ```
 * A space should be left after the `#`: `# comment`
+
+## Naming conventions
+
+All functions in `lib/` should be named using camelCase, and optionally with a suffix if there can be a conflict between two functions, for example: `reverseStr` and `reverseList`.
+
+All functions from the modules should be named using camelCase, with their namespace(s), for example: `sf::Window::Graphics::RenderWindow` will become `sfWindowGraphicsRenderWindow`.

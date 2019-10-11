@@ -47,6 +47,7 @@ Here you will find all the useful resources to start developing scripts in ArkSc
         1. [From a release](Building-and-installing#from-a-release)
     1. [Coding guidelines](Coding-guidelines)
         1. [Coding in Ark](Coding-guidelines#coding-in-ark)
+        1. [Naming conventions](Coding-guidelines#naming-conventions)
 1. Projects using Ark
     1. [GameEngine2](https://gitlab.com/42facts/engine): a C++ game engine based on the SFML, providing multiple scripting languages (including ArkScript)
     1. [Arkscript-Calculator](https://github.com/Natendrtfm/Arkscript-Calculator): a simple calculator in Ark
