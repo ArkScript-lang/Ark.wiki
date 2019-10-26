@@ -36,10 +36,10 @@ Commands:
 
 ## Windows
 
-Download the `ark-win64.zip` and the `lib.zip` from the release, and unpack them under `C:/Program Files (x86)/Ark`.
+Download the `win64.zip` from the release, and unpack it under `C:/Program Files (x86)/Ark`.
 
-The files from the `ark-win64.zip` archive should be put in a `bin/` folder, the lib should be in a `lib/` folder. Just add `C:/Program Files (x86)/Ark/bin` to your path and you're good to go!
+The files from the `win64.zip` archive should be put in a `bin/` folder, the lib should be in a `lib/` folder. Just add `C:/Program Files (x86)/Ark/bin` to your path and you're good to go!
 
 ## Linux
 
-Download the `ark-linux64.zip` and the `lib.zip`. You can put the binaries from the first archive anywhere you want, as long as you add it to your path (in your BASHRC for example). The lib should be installed under `/usr/local/share/.Ark/lib`.
+Download the `linux64.zip`. You can put the binaries from the first archive anywhere you want, as long as you add it to your path (in your BASHRC for example). The lib should be installed under `/usr/local/share/.Ark/lib`.
