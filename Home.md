@@ -6,7 +6,11 @@ Here you will find all the useful resources to start developing scripts in ArkSc
 
 ## The language
 
-### [Introduction](Introduction)
+### [Quick tutorial for experienced programmers](Quick-tutorial-for-experienced-programmers)
+
+### Tutorial for newcomers
+
+#### [Introduction](Introduction)
 
 1. [Using the command line](Introduction#using-the-command-line)
 1. [Comments](Introduction#comments)
@@ -17,27 +21,27 @@ Here you will find all the useful resources to start developing scripts in ArkSc
 1. [Variables](Introduction#variables)
 1. [Displaying text in the terminal](Introduction#displaying-text-in-the-terminal)
 
-### [Creating your first program](Creating-your-first-program)
+#### [Creating your first program](Creating-your-first-program)
 
 1. [Understanding blocs](Creating-your-first-program#understanding-blocs)
     1. [Shortcuts](Creating-your-first-program#shortcuts)
 1. [Hello world](Creating-your-first-program#hello-world)
 
-### [Control flow](Control-flow)
+#### [Control flow](Control-flow)
 
 1. [Conditions](Control-flow#conditions)
 1. [Loops](Control-flow#loops)
 
-### [Functions and closures](Functions-and-closures)
+#### [Functions and closures](Functions-and-closures)
 
 1. [Syntax of functions](Functions-and-closures#syntax-of-functions)
 1. [Returning a value](Functions-and-closures#returning-a-value)
 1. [Dynamic scopes](Functions-and-closures#dynamic-scopes)
 1. [Closures](Functions-and-closures#closures)
 
-### [Importing code](Importing-code)
+#### [Importing code](Importing-code)
 
-### [Ark standard library](Ark-standard-library)
+#### [Ark standard library](Ark-standard-library)
 
 1. [Mathematics](Ark-standard-library#mathematics)
 1. [Comparison](Ark-standard-library#comparison)
