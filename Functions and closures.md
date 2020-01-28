@@ -10,13 +10,15 @@ A function is declared using the keyword `fun`, and takes 2 blocs: a list of arg
 Example:
 
 ```clojure
-(let test (fun (foo bar)
-    (print foo bar)))
-(test 1 "hello") # prints "1 hello", return `nil` because print returned `nil`
+{
+    (let test (fun (foo bar)
+        (print foo bar)))
+    (test 1 "hello") # prints "1 hello", return `nil` because print returned `nil`
 
-(let egg (fun (a b)
-    (+ a b)))
-(print (egg 1 4))  # prints 5, since egg returned 1+4
+    (let egg (fun (a b)
+        (+ a b)))
+    (print (egg 1 4))  # prints 5, since egg returned 1+4
+}
 ```
 
 *Nota bene*: if we want to create a function returning a single value, we *can't* just write `(fun () 12)`, because here, `12` is a value, not a bloc. We need to put it in a `begin` bloc, using either `(begin 12)` or `{12}`, like so: `(fun () {12})`
@@ -83,7 +85,7 @@ Example:
         (fun (&name &age) (print name age))))
 
     (let closure (make-a-closure "Bob" 38))
-    (closure)  # prints "Bob 38"
+    (closure)  # prints `Bob 38`
 }
 ```
 

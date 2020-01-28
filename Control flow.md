@@ -19,10 +19,10 @@ Example:
 }
 ```
 
-As you can see, we used the function `>=` to compare `age` and the value `18`. It returns a boolean, as well as its siblings: `<`, `>`, `<=`, `!=` and `=`. They all take 2 arguments and can raise a type error if you pass 2 heterogeneous values, for example:
+As you can see, we used the function `>=` to compare `age` and the value `18`. It returns a boolean, as well as its siblings: `<`, `>`, `<=`, `!=` and `=`. They all take 2 arguments:
 
 ```clojure
-(= "hello world" 12)  # type error: arguments of `=' must have the same types
+(= "hello world" 12)  # false
 (< -12 13)  # true
 ```
 

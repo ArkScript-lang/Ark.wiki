@@ -2,6 +2,8 @@
 
 Everything surrounded by parens is a bloc in ArkScript.
 
+*Nota bene*: A program is composed of **a single bloc**.
+
 Example:
 ```clojure
 1  # this is NOT a bloc
@@ -11,7 +13,7 @@ Example:
 {}  # this is a bloc: {...} is a shortcut for (begin ...)
 ```
 
-A variable (immutable or not) declaration is a single bloc. A function call is a single bloc. A program is a single bloc composed of multiple blocs following each other, using each other.
+A variable (immutable or not) declaration is a single bloc. A function call is a single bloc. **A program is a single bloc** composed of multiple blocs following each other, using each other.
 
 Thus, to have multiple blocs in one, we use the bloc `begin` which can take any amount of blocs you want. They will be executed one after another, in the same scope.
 
@@ -31,7 +33,8 @@ Since a program must be one bloc, we use `{}` all around our code, as following:
 {  # same as a (begin ...)
 
     (let a "Hello")
-    (print a "world")  # remember: print puts a space between each displayed value
+    (print a " world")  # remember: print puts a space between each displayed value
+    # will display `Hello world
 }
 ```
 

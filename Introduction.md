@@ -51,13 +51,13 @@ string!"
 
 # Lists
 
-Lists in Ark are heterogeneous, meaning that they can hold different types.
+Lists in Ark are heterogeneous, thus they can hold different types.
 
 Examples:
 
 ```
 [1 2]  # this is a list of 2 elements
-[ 1 4    "hello"]  # this is also a valid list, this time of 3 elements
+[ 1 4    "hello"]  # this is also a valid list, composed of 3 elements
 
 # we can also write lists using the longer notation:
 (list 1 2 "hello" -4)
@@ -76,11 +76,11 @@ Example:
 ```clojure
 (let a 12)  # immutable variable
 (let a "hello")  # can not redefined constant
-(set a "world")  # can not modify constant
+(set a "world")  # can not modify constant, will throw an error
 
 (mut b [12 42 64])  # mutable variable
 (mut b "hello")  # no problem, operation is allowed
-(set b "ArkScript is cool!")  # no problem, operation is allowed
+(set b "ArkScript is cool!")  # no problem, operation is allowed on mutables
 ```
 
 As you can see, modification can be done by re-using `mut`, or by using `set`. It's better to use `set` since it performs some checks internally.  
@@ -99,10 +99,12 @@ As you can see, modification can be done by re-using `mut`, or by using `set`. I
 We can display text (or numbers, booleans...) using the builtin function `print`:
 
 ```clojure
-(print "hello world")  # hello world
+{
+    (print "hello world")  # hello world
 
-(let a 12)
-(print a "hello" [42]) # a hello ( 42 )
+    (let a 12)
+    (print a "hello" [42]) # a hello ( 42 )
+}
 ```
 
 The print function adds a space between each elements, and a new line at the end of the line.

@@ -118,6 +118,7 @@ Types available in `Ark::ValueType` are:
 * `NFT` (the triad Nil, False, True)
 * `CProc` (C or C++ functions)
 * `Closure` (represents a closure in Ark)
+* `User` (represents a type defined by the user)
 
 `Value` objects have this interface:
 * `ValueType valueType() const` to get the type of the value held
@@ -128,11 +129,62 @@ Types available in `Ark::ValueType` are:
     * `std::string& string_ref()` for strings (use this one if you need to directly modify the object and avoid a copy)
     * `const std::vector<Value>& const_list() const` for lists
     * `std::vector<Value>& list()` for lists (use this one if you need to directly modify the object and avoid a copy)
+    * `const UserType& usertype() const` for usertypes
+    * `UserType& usertype_ref()` for usertypes (use this one if you need to directly modify the object and avoid a copy)
 * use only if the object is a list:
     * `void push_back(const Value&)`
     * `void push_back(Value&&)`
 * `std::ostream& operator<<(std::ostream& os, const Value& V)` to display the object with `std::cout << value;`
 * `bool operator==(const Value& A, const Value& B)`, useful to check if the value is nil, true or false: `a == Ark::Nil` (the two others are `Ark::True` and `Ark::False`)
+
+# Adding your own types in Ark
+
+The idea behind this is to be able to use values which can't be held by standard Ark values, for example a `sf::Image` if you are using the SFML.
+
+The idea is to have a unique identifier per type (that's only for you as a programmer to know which type you are receiving, Ark doesn't care about it), and a value casted as a `void*` pointer, thus the object **needs to continue to exist somewhere**.
+
+```cpp
+int main()
+{
+    Ark::State state;
+    
+    enum class Breakfast { Egg, Bacon, Pizza };
+    unsigned typeid_breakfast = 0;
+
+    Breakfast the_best = Breakfast::Pizza;
+
+    state.loadFunction("getBreakfast", [&typeid_breakfast, &the_best](const std::vector<Ark::Value>& n) -> Ark::Value {
+        return Ark::Value(Ark::UserType(typeid_breakfast, &the_best));
+        // we need to send the address of the object, which will be casted
+        // to void* internally
+    });
+
+    state.loadFunction("useBreakfast", [&typeid_breakfast](const std::vector<Ark::Value>& n) -> Ark::Value {
+        if (n[0].valueType() == Ark::ValueType::User && n[0].usertype().type_id() == typeid_breakfast)
+        {
+            std::cout << "UserType detected as an enum class Breakfast" << std::endl;
+            if (*static_cast<Bacon*>(n[0].usertyp().data()) == Bacon::Pizza)
+                std::cout << "Good choice! Have a nice breakfast ;)" << std::endl;
+        }
+
+        return Ark::Nil;
+    });
+
+    state.doString("(begin (let a (getBreakfast)) (print a) (useBreakfast a))");
+    Ark::VM vm(&state);
+    vm.run();
+
+    /*
+        Will print
+
+        UserType<0, 0x0000000044B1EFFB54>
+        UserType detected as an enum class Breakfast
+        Good choice! Have a nice breakfast ;)
+    */
+
+    return 0;
+}
+```
 
 # Creating plugins
 
@@ -140,7 +192,7 @@ Plugins must use the exact same configuration and compiler as the original Ark e
 
 The compilers supported are:
 * for Linux: g++-8 (Ubuntu 8.3.0-6ubuntu1~18.04.1) 8.3.0
-* for Windows: MSVC version 19.16.27031.1 for x86 (*nota bene*: minor and patch can be different, it should work)
+* for Windows: MSVC version 19.16.27031.1 for x86 (*nota bene*: even if minor and patch are be different, it should work)
 
 Basic module code:
 
