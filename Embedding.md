@@ -148,22 +148,49 @@ int main()
 {
     Ark::State state;
     
-    enum class Breakfast { Egg, Bacon, Pizza };
+    enum class Breakfast { Eggs, Bacon, Pizza };
     unsigned typeid_breakfast = 0;
 
     Breakfast the_best = Breakfast::Pizza;
 
     state.loadFunction("getBreakfast", [&typeid_breakfast, &the_best](const std::vector<Ark::Value>& n) -> Ark::Value {
-        return Ark::Value(Ark::UserType(typeid_breakfast, &the_best));
         // we need to send the address of the object, which will be casted
         // to void* internally
+        Ark::Value v = Ark::Value(Ark::UserType(typeid_breakfast, &the_best));
+
+        // adding a custom ostream operator
+        v.usertype_ref().setOStream([](std::ostream& os, const Ark::UserType& A) -> std::ostream& {
+            os << "Breakfast::";
+            switch (*static_cast<Breakfast*>(A.data()))
+            {
+                case Breakfast::Eggs:
+                    os << "Eggs";
+                    break;
+                
+                case Breakfast::Bacon:
+                    os << "Bacon";
+                    break;
+                
+                case Breakfast::Pizza:
+                    os << "Pizza";
+                    break;
+                
+                default:
+                    break;
+            }
+            return os;
+        });
+
+        return v;
     });
 
     state.loadFunction("useBreakfast", [&typeid_breakfast](const std::vector<Ark::Value>& n) -> Ark::Value {
         if (n[0].valueType() == Ark::ValueType::User && n[0].usertype().type_id() == typeid_breakfast)
         {
             std::cout << "UserType detected as an enum class Breakfast" << std::endl;
-            if (*static_cast<Bacon*>(n[0].usertyp().data()) == Bacon::Pizza)
+            Breakfast* ptr = static_cast<Breakfast*>(n[0].usertype().data());
+            std::cout << "Got " << n[0].usertype() << "\n";
+            if (*ptr == Breakfast::Pizza)
                 std::cout << "Good choice! Have a nice breakfast ;)" << std::endl;
         }
 
@@ -177,8 +204,9 @@ int main()
     /*
         Will print
 
-        UserType<0, 0x0000000044B1EFFB54>
+        Breakfast::Pizza
         UserType detected as an enum class Breakfast
+        Got Breakfast::Pizza
         Good choice! Have a nice breakfast ;)
     */
 
