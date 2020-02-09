@@ -228,8 +228,6 @@ Basic module code:
 // this file includes everything you need for you, and does a using namespace Ark
 #include <Ark/Module.hpp>
 
-MAKE_ENTRY_POINT()
-
 namespace MyModule
 {
     Value foo(const std::vector<Value>& args)
