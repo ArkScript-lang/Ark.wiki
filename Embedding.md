@@ -65,7 +65,7 @@ int main()
 ```cpp
 #include <Ark/Ark.hpp>
 
-Ark::Value my_function(const std::vector<Ark::Value>& args)
+Ark::Value my_function(std::vector<Ark::Value>& args)
 {
     // checking argument number
     if (args.size() != 4)
@@ -97,7 +97,7 @@ int main()
     // we can also load C++ lambdas
     // we could have done this after creating the VM, it would still works
     // we just need to do that BEFORE we call vm.run()
-    state.loadFunction("foo", [](const std::vector<Ark::Value>& args) {
+    state.loadFunction("foo", [](std::vector<Ark::Value>& args) {
         return Ark::Value(static_cast<int>(args.size()));
     });
 
@@ -122,7 +122,6 @@ Types available in `Ark::ValueType` are:
 
 `Value` objects have this interface:
 * `ValueType valueType() const` to get the type of the value held
-* `bool isConst() const` to know if it's a constant (for the language)
 * The following methods allow to retrieve the data held by the object, but if the type doesn't match, it's an undefined behavior:
     * `double number() const` for numbers
     * `const std::string& string() const` for strings
@@ -153,7 +152,7 @@ int main()
 
     Breakfast the_best = Breakfast::Pizza;
 
-    state.loadFunction("getBreakfast", [&typeid_breakfast, &the_best](const std::vector<Ark::Value>& n) -> Ark::Value {
+    state.loadFunction("getBreakfast", [&typeid_breakfast, &the_best](std::vector<Ark::Value>& n) -> Ark::Value {
         // we need to send the address of the object, which will be casted
         // to void* internally
         Ark::Value v = Ark::Value(Ark::UserType(typeid_breakfast, &the_best));
@@ -184,7 +183,7 @@ int main()
         return v;
     });
 
-    state.loadFunction("useBreakfast", [&typeid_breakfast](const std::vector<Ark::Value>& n) -> Ark::Value {
+    state.loadFunction("useBreakfast", [&typeid_breakfast](std::vector<Ark::Value>& n) -> Ark::Value {
         if (n[0].valueType() == Ark::ValueType::User && n[0].usertype().type_id() == typeid_breakfast)
         {
             std::cout << "UserType detected as an enum class Breakfast" << std::endl;
@@ -230,7 +229,7 @@ Basic module code:
 
 namespace MyModule
 {
-    Value foo(const std::vector<Value>& args)
+    Value foo(std::vector<Value>& args)
     {
         // do stuff
         // ...
@@ -245,7 +244,7 @@ ARK_API_EXPORT Mapping_t getFunctionsMapping()
     Mapping_t map;
     // map[name in Ark] = C++ function
     map["foo"] = MyModule::foo;
-    map["test"] = [](const std::vector<Value>& args) {
+    map["test"] = [](std::vector<Value>& args) {
         // lambdas work too!
         return True;
     };
