@@ -60,6 +60,8 @@ To split a string into multiple strings inside a list, given a separator: `(spli
 
 To reverse a string: `(reverseStr string)`. Returns a new string, need to import `"Reverse.ark"` from the standard library.
 
+To create a list of `n` elements with a given value: `(fill n value)`.
+
 # Miscellanous
 
 To check if any value is equal to nil: `(nil? value)`. Returns either `true` or `false` ; `(= nil value)` does the same thing.
